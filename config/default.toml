@@ -1,0 +1,60 @@
+# SBOM Trust Gate default rule configuration.
+#
+# Each rule has an id (the table name), an enabled flag, a tier and a
+# plain-English description. Rules R3 and R4 also have a threshold in days.
+#
+# The tiers are fixed for v0.1.0 and are validated against the specification,
+# so a configuration file cannot quietly downgrade a rule. Rule R6 cannot be
+# disabled, because unknown information must never produce a LOW result.
+#
+# Thresholds are unvalidated hypotheses. They are configurable so that their
+# effect can be evaluated.
+
+schema_version = 1
+
+[rules.R1]
+enabled = true
+tier = "HIGH"
+description = "PyPI confirms that the package does not exist."
+
+[rules.R2]
+enabled = true
+tier = "HIGH"
+description = "An active, non-withdrawn OSV advisory affects the resolved version."
+
+[rules.R3]
+enabled = true
+tier = "MEDIUM"
+description = "The first release is less than min_package_age_days before the reference date."
+min_package_age_days = 30
+
+[rules.R4]
+enabled = true
+tier = "MEDIUM"
+description = "The latest release is older than max_release_age_days before the reference date."
+max_release_age_days = 730
+
+[rules.R5]
+enabled = true
+tier = "MEDIUM"
+description = "The requirement is unpinned (not a single exact version)."
+
+[rules.R6]
+enabled = true
+tier = "MEDIUM"
+description = "A required signal is unknown, so the dependency cannot be assessed as LOW."
+
+[rules.R7]
+enabled = true
+tier = "MEDIUM"
+description = "No recognised source code repository is linked in the PyPI metadata."
+
+[rules.R8]
+enabled = true
+tier = "MEDIUM"
+description = "The exact pin targets a yanked release."
+
+[rules.R9]
+enabled = true
+tier = "MEDIUM"
+description = "The package exists but the exact pinned version does not exist on PyPI."

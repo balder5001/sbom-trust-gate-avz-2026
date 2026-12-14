@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sbom-trust-gate"
+dynamic = ["version"]
+description = "Evidence-based risk gate for declared Python dependencies, with CycloneDX SBOM output."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Arturo Vázquez Zepeda" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "httpx>=0.28,<0.30",
+    "cyclonedx-python-lib>=11,<12",
+    "packaging>=24,<27",
+    "rich>=13,<16",
+]
+
+[project.urls]
+Repository = "https://github.com/balder5001/sbom-trust-gate-avz-2026"
+
+[tool.hatch.version]
+path = "src/trustgate/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trustgate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # import sorting
+    "B",   # bugbear
+    "UP",  # pyupgrade
+    "SIM", # simplifications
+    "S",   # security (bandit rules)
+    "DTZ", # timezone-naive datetimes
+]
+# SIM300 misreads upper-case constants such as REQUIRED_SIGNALS as literals.
+ignore = ["SIM300"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert is expected in pytest tests

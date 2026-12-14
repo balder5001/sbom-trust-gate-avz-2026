@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# TrustGate output and local cache overrides
+trustgate-report/
+.trustgate-cache/
+
+# Local secrets and editor files
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store

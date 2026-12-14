@@ -1,0 +1,8 @@
+# Development and test tools.
+# Install with: python -m pip install -e . -r requirements-dev.txt
+pytest>=8,<10
+respx>=0.22,<0.24
+# Ruff is pinned exactly because lint results can change between releases.
+ruff==0.17.7
+# Used only to validate generated CycloneDX JSON against the official schema.
+jsonschema>=4.23,<5
